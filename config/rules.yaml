@@ -1,0 +1,89 @@
+# =============================================================
+# Network Monitor - Detection Rules
+# =============================================================
+# Each rule defines a service to watch for.
+# 'domains' are matched against SNI fields and DNS queries.
+# 'action' determines what happens when a match is found:
+#   - "flag"  → Log it silently
+#   - "alert" → Log it and print a real-time alert to console
+# =============================================================
+
+rules:
+  - name: "YouTube"
+    category: "Streaming"
+    domains:
+      - "youtube.com"
+      - "googlevideo.com"
+      - "ytimg.com"
+      - "youtu.be"
+      - "youtube-nocookie.com"
+      - "yt3.ggpht.com"
+    action: "alert"
+
+  - name: "Netflix"
+    category: "Streaming"
+    domains:
+      - "netflix.com"
+      - "nflxvideo.net"
+      - "nflximg.net"
+      - "nflxext.com"
+    action: "alert"
+
+  - name: "TikTok"
+    category: "Social Media"
+    domains:
+      - "tiktok.com"
+      - "tiktokcdn.com"
+      - "musical.ly"
+      - "byteoversea.com"
+      - "ibytedtos.com"
+    action: "alert"
+
+  - name: "Facebook"
+    category: "Social Media"
+    domains:
+      - "facebook.com"
+      - "fbcdn.net"
+      - "fb.com"
+      - "fbsbx.com"
+    action: "flag"
+
+  - name: "Instagram"
+    category: "Social Media"
+    domains:
+      - "instagram.com"
+      - "cdninstagram.com"
+    action: "flag"
+
+  - name: "Twitter/X"
+    category: "Social Media"
+    domains:
+      - "twitter.com"
+      - "x.com"
+      - "twimg.com"
+      - "t.co"
+    action: "flag"
+
+  - name: "WhatsApp"
+    category: "Messaging"
+    domains:
+      - "whatsapp.com"
+      - "whatsapp.net"
+      - "wa.me"
+    action: "flag"
+
+  - name: "Telegram"
+    category: "Messaging"
+    domains:
+      - "telegram.org"
+      - "t.me"
+      - "telegram.me"
+    action: "flag"
+
+  - name: "Gaming - Steam"
+    category: "Gaming"
+    domains:
+      - "steampowered.com"
+      - "steamcommunity.com"
+      - "steamcdn-a.akamaihd.net"
+    action: "alert"
